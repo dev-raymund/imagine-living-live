@@ -568,43 +568,29 @@
   @apply bg-brand-primary;
 }
 
+/* All specs (type, bedrooms, bathrooms, size) stay on one row, even on the
+   narrow cards in the three-column grid. */
 .development-property-card__specs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-around;
-  align-items: center;
-  gap: 1rem 1.5rem;
+  align-items: flex-start;
+  gap: 0.5rem;
   background: #2d2a4a;
   color: #fff;
-  padding: 1rem 1.25rem;
+  padding: 1rem 0.75rem;
 }
 
 .development-property-card__spec {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   gap: 0.35rem;
-  min-width: 4.5rem;
-  font-size: 0.875rem;
-  text-align: center;
-}
-
-/* STAGING GATE: all specs (type, bedrooms, bathrooms, size) on one row, even
-   on the narrow cards in the three-column grid. Only on staging-* pages for
-   now; to go live, drop the .development-detail--staging prefix and merge
-   these into the two rules above. */
-.development-detail--staging .development-property-card__specs {
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 1rem 0.75rem;
-}
-
-.development-detail--staging .development-property-card__spec {
-  flex: 1 1 0;
   min-width: 0;
   font-size: 0.8125rem;
   line-height: 1.2;
+  text-align: center;
 }
 
 .development-property-card__spec-icon {

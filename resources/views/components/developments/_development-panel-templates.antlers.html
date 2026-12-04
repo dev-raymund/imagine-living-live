@@ -47,16 +47,6 @@
     {{ /if }}
 </template>
 
-{{# Used by the live "View phone number" button. Delete when the staging
-    "Call us" link goes live (see _development-sidebar-cta). #}}
-<template id="development-panel-phone">
-    <p class="p mb-6">Speak to our team about {{ title }}.</p>
-    <a href="tel:{{ company_information:phone_number }}" class="heading-3 anchor anchor--primary">
-        {{ company_information:phone_number }}
-    </a>
-    <p class="p mt-6">Lines are open Monday to Friday. You can also <a href="/contact-us" class="anchor anchor--primary">request more details</a> and we'll come back to you.</p>
-</template>
-
 {{# The enquiry form posts with fetch (see developmentDetail.js), so the
     visitor stays on the development page. It is the same contact_us form as
     /contact-us, so submissions land in the same place and email hello@. #}}
