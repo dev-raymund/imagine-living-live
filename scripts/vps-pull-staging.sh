@@ -68,6 +68,11 @@ pull content/collections/developments/staging-riverside-quarter.md
 pull content/collections/developments/staging-kingsway-heights.md
 pull content/collections/developments/staging-meridian-gardens.md
 
+# Placeholder brochure for staging-riverside-quarter. public/assets/ is excluded
+# from the GitHub Actions rsync, so it has to come across here.
+mkdir -p public/assets/developments/staging
+pull public/assets/developments/staging/sample-brochure.pdf
+
 # The pages tree is NOT pulled. The live control panel is its source of truth,
 # so copying the repo's copy over it drops every page added since the last sync.
 # The staging page still needs an entry there or it has no URL at all, so append
@@ -109,7 +114,8 @@ echo "  /sitemap.xml                              (must contain NO staging URLs)
 #         content/collections/developments/staging-riverside-quarter.md \
 #         content/collections/developments/staging-kingsway-heights.md \
 #         content/collections/developments/staging-meridian-gardens.md \
-#         resources/views/staging.antlers.html
+#         resources/views/staging.antlers.html \
+#         public/assets/developments/staging/sample-brochure.pdf
 #   # drop the tree entry (removes the "  -" line above it too)
 #   sed -i "/3b7e4d21-8a56-4c93-b1f7-6d2a9e5c8047/{x;d};x" content/trees/collections/pages.yaml
 #   sed -i "/3b7e4d21-8a56-4c93-b1f7-6d2a9e5c8047/d" content/trees/collections/pages.yaml

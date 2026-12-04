@@ -4,7 +4,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
 />
-<section class="development-detail section development-detail__container mx-auto px-4 lg:px-6">
+<section class="development-detail section development-detail__container mx-auto px-4 lg:px-6{{ if slug | starts_with:staging }} development-detail--staging{{ /if }}">
     <nav class="development-detail__breadcrumb p-small" aria-label="Breadcrumb">
         <a href="/" class="anchor anchor--primary">Home</a>
         <span aria-hidden="true"> &gt; </span>
@@ -142,6 +142,19 @@
                         </svg>
                     </a>
                     {{ /floor_plan }}
+                    {{# STAGING GATE: brochure row shows on staging-* only for now. #}}
+                    {{ if slug | starts_with:staging }}
+                    {{ brochure }}
+                    <a href="{{ url }}" class="development-detail__info-row development-detail__info-row--download" download>
+                        <span>Brochure</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </a>
+                    {{ /brochure }}
+                    {{ /if }}
                 </div>
             </section>
 

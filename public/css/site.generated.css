@@ -2410,6 +2410,10 @@ img, video {
   padding-top: 2rem;
 }
 
+.text-left {
+  text-align: left;
+}
+
 .text-center {
   text-align: center;
 }
@@ -3610,13 +3614,11 @@ img, video {
 .development-property-card__status {
   text-transform: uppercase;
   letter-spacing: .04em;
+  align-self: flex-start;
   padding: .25rem .75rem;
   font-size: .75rem;
   font-weight: 700;
   line-height: 1rem;
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
 }
 
 .development-property-card__status--live, .development-property-card__status--for-sale {
@@ -3748,6 +3750,180 @@ img, video {
   .development-property-card__image {
     min-height: 14rem;
     max-height: 20rem;
+  }
+}
+
+.development-detail__properties {
+  margin-top: 3.5rem;
+}
+
+.development-properties__panel {
+  background: #f4f4f5;
+  padding: 1.75rem;
+}
+
+.development-properties__toolbar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+}
+
+.development-properties__count {
+  --tw-text-opacity: 1;
+  color: rgb(128 43 144 / var(--tw-text-opacity, 1));
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 700;
+}
+
+.developments-filter .development-properties__count {
+  font-size: .8125rem;
+  line-height: 1.2;
+}
+
+.development-properties__count {
+  margin: 0;
+}
+
+.development-properties__filters {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: .75rem;
+  width: 100%;
+  display: grid;
+}
+
+.development-properties__filter {
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 0;
+  display: flex;
+}
+
+.development-properties__filter-label {
+  color: #121212b3;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.development-properties__filter select {
+  background-position: calc(100% - .6rem);
+  background-size: .65rem;
+  border: 1px solid #0003;
+  min-width: 0;
+  height: 2.25rem;
+  line-height: 1;
+  background-color: #fff !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 0 1.9rem 0 .6rem !important;
+  font-size: .875rem !important;
+}
+
+.development-properties__search {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 44 120 / var(--tw-bg-opacity, 1));
+  text-transform: uppercase;
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  cursor: pointer;
+  border: 0;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  font-weight: 700;
+  transition: opacity .15s;
+}
+
+.development-properties__search:hover {
+  opacity: .9;
+}
+
+.development-properties__empty {
+  margin-top: 1.5rem;
+}
+
+.development-detail__property-list {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  display: grid;
+}
+
+.development-property-card__ribbon {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  background: #2d2a4a;
+  max-width: 92%;
+  padding: .55rem 1rem;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(.875rem, 3vw, 1rem);
+  font-weight: 700;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.development-property-card__ribbon--plain {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  background: #2d2a4a;
+  max-width: none;
+  margin: 0;
+  padding: .55rem 1.25rem;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(.875rem, 3vw, 1rem);
+  font-weight: 700;
+  display: block;
+  position: static;
+}
+
+.development-property-card__price {
+  --tw-text-opacity: 1;
+  color: rgb(18 18 18 / var(--tw-text-opacity, 1));
+  margin: 0;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.development-property-card__price-note {
+  color: #121212b3;
+  margin: .35rem 0 0;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(.875rem, 3vw, 1rem);
+}
+
+.development-property-card__address {
+  --tw-text-opacity: 1;
+  color: rgb(239 44 120 / var(--tw-text-opacity, 1));
+  border-top: 1px solid #0000001f;
+  margin: .9rem 0 0;
+  padding-top: .9rem;
+  font-family: Brother, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 700;
+  line-height: 2;
+}
+
+@media (width >= 768px) {
+  .development-properties__filters {
+    grid-template-columns: repeat(3, minmax(0, 11rem)) auto;
+    width: auto;
+  }
+
+  .development-detail__property-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .development-detail__property-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

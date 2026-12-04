@@ -47,12 +47,40 @@
     {{ /if }}
 </template>
 
+{{# Used by the live "View phone number" button. Delete when the staging
+    "Call us" link goes live (see _development-sidebar-cta). #}}
 <template id="development-panel-phone">
     <p class="p mb-6">Speak to our team about {{ title }}.</p>
     <a href="tel:{{ company_information:phone_number }}" class="heading-3 anchor anchor--primary">
         {{ company_information:phone_number }}
     </a>
     <p class="p mt-6">Lines are open Monday to Friday. You can also <a href="/contact-us" class="anchor anchor--primary">request more details</a> and we'll come back to you.</p>
+</template>
+
+{{# The enquiry form posts with fetch (see developmentDetail.js), so the
+    visitor stays on the development page. It is the same contact_us form as
+    /contact-us, so submissions land in the same place and email hello@. #}}
+<template id="development-panel-enquiry">
+    <div class="development-enquiry" data-development-enquiry data-development-title="{{ title }}">
+        <p class="p mb-6">Tell us how to reach you and we'll come back to you with more details about {{ title }}.</p>
+        {{ form:contact_us }}
+            <div class="development-enquiry__fields">
+                {{ fields }}
+                <label class="development-enquiry__field">
+                    <span class="development-enquiry__label">{{ display }}{{ if validate|contains:required }} <span aria-hidden="true">*</span>{{ /if }}</span>
+                    {{ field }}
+                </label>
+                {{ /fields }}
+            </div>
+            <input type="text" class="hidden" name="{{ honeypot ?? 'honeypot' }}" tabindex="-1" autocomplete="off">
+            <p class="development-enquiry__error p-small" data-enquiry-error role="alert" hidden></p>
+            <button type="submit" class="development-enquiry__submit">Send enquiry</button>
+        {{ /form:contact_us }}
+        <div class="development-enquiry__success" data-enquiry-success hidden>
+            <p class="heading-4 font-bold text-brand-primary mb-3">Thank you</p>
+            <p class="p">We've received your enquiry and will be in touch soon.</p>
+        </div>
+    </div>
 </template>
 
 <template id="development-panel-material-information">

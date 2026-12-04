@@ -157,3 +157,11 @@ fields:
       instructions: 'Downloadable floor plan file (PDF or image)'
       max_files: 1
       mode: list
+  -
+    handle: brochure
+    field:
+      type: assets
+      display: Brochure
+      instructions: 'Downloadable brochure (PDF). Shown under "Property information & downloads".'
+      max_files: 1
+      mode: list

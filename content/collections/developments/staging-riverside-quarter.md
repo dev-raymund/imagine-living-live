@@ -48,6 +48,7 @@ monthly_service_charge: '£295'
 monthly_mortgage: '£460'
 mortgage_rate_note: 'Calculated using a representative rate of 4.25%. Illustrative staging figure only — this is not a mortgage offer.'
 floor_plan: developments/so_bow_green/vb5447721_hero_landscape_800x516.jpg
+brochure: developments/staging/sample-brochure.pdf
 stations:
   -
     id: stg1st1

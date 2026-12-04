@@ -52,6 +52,81 @@ const panelTitles = {
     "key-features": "Key features",
     "material-information": "Material information",
     phone: "Call us",
+    enquiry: "Request more details",
+};
+
+// Development titles can carry an admin prefix such as "(S) " - leave it out
+// of the message the visitor sees.
+const cleanDevelopmentTitle = (title) => (title || "").replace(/^\([^)]*\)\s*/, "").trim();
+
+const initEnquiryForm = (container) => {
+    const wrapper = container.querySelector("[data-development-enquiry]");
+    const form = wrapper?.querySelector("form");
+    if (!form) {
+        return;
+    }
+
+    const errorEl = wrapper.querySelector("[data-enquiry-error]");
+    const successEl = wrapper.querySelector("[data-enquiry-success]");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const developmentTitle = cleanDevelopmentTitle(wrapper.dataset.developmentTitle);
+
+    const enquiryInput = form.querySelector('[name="enquiry"]');
+    if (enquiryInput && !enquiryInput.value && developmentTitle) {
+        enquiryInput.value = `I'd like more details about ${developmentTitle}.`;
+    }
+
+    const showError = (message) => {
+        if (!errorEl) {
+            return;
+        }
+        errorEl.textContent = message;
+        errorEl.hidden = !message;
+    };
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        showError("");
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    Accept: "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                },
+                credentials: "same-origin",
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok && data.success) {
+                form.hidden = true;
+                if (successEl) {
+                    successEl.hidden = false;
+                }
+                return;
+            }
+
+            const errors = data.errors && data.errors.length
+                ? data.errors.join(" ")
+                : "Sorry, something went wrong. Please try again or call us.";
+            showError(errors);
+        } catch (error) {
+            showError("Sorry, something went wrong. Please try again or call us.");
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Send enquiry";
+            }
+        }
+    });
 };
 
 const panel = document.getElementById("development-panel");
@@ -68,6 +143,11 @@ const openDevelopmentPanel = (panelId) => {
 
     panelTitle.textContent = panelTitles[panelId] || "";
     panelBody.innerHTML = template.innerHTML;
+
+    if (panelId === "enquiry") {
+        initEnquiryForm(panelBody);
+    }
+
     panel.classList.add("development-detail__panel--open");
     panel.setAttribute("aria-hidden", "false");
 
