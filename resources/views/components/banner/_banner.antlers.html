@@ -1,4 +1,4 @@
-<section class="banner" style="background-image: url( '{{ image }}' );
+<section class="banner" style="background-image: url( '{{ if image }}{{ glide :src="image" width="1920" fit="max" format="webp" quality="75" }}{{ /if }}' );
 background-size: cover;
 background-position: center;">
     <div class="overlay"></div>

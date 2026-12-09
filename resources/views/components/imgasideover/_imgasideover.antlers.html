@@ -2,7 +2,7 @@
   <div class="imgasideover_container">
     <div class="imgasideover_image">
       {{ image }}
-        <img src="{{ url }}" loading="lazy"
+        <img src="{{ glide:id width="1200" fit="max" format="webp" quality="75" }}" loading="lazy" decoding="async"
           alt="{{ alt }}" />
       {{ /image }}
     </div>

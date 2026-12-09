@@ -55,8 +55,8 @@
             <div class="swiper-wrapper">
                 {{ images }}
                 <div class="swiper-slide">
-                    <a class="js-development-gallery__content" href="{{ url }}">
-                        <img src="{{ url }}" alt="{{ title }}" />
+                    <a class="js-development-gallery__content" href="{{ glide:id width="2000" fit="max" format="webp" quality="80" }}">
+                        <img src="{{ glide:id width="1400" fit="max" format="webp" quality="78" }}" alt="{{ title }}" {{ if first }}fetchpriority="high"{{ else }}loading="lazy"{{ /if }} decoding="async" />
                     </a>
                 </div>
                 {{ /images }}
@@ -67,7 +67,7 @@
             <div class="swiper-wrapper">
                 {{ images }}
                 <div class="swiper-slide">
-                    <img src="{{ url }}" alt="{{ title }}" />
+                    <img src="{{ glide:id width="600" height="300" fit="crop" format="webp" quality="70" }}" alt="{{ title }}" loading="lazy" decoding="async" />
                 </div>
                 {{ /images }}
             </div>

@@ -22,17 +22,11 @@
             href="https://cdnjs.cloudflare.com/ajax/libs/luminous-lightbox/2.3.5/luminous-basic.min.css"
             integrity="sha512-Nh1iyxfDBheM0ApZ83E/82NuC64eX8B+NxxycCGczsp98nYfiisHA4wqn7oAPcLGQEcQsCyQzEYlXihcbejbVg=="
             crossorigin="anonymous" referrerpolicy="no-referrer" />
-      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-            crossorigin="" />
       {{# All three were render-blocking: the browser had to fetch and execute
           them from two third-party hosts before it could finish parsing the
           document. Deferred scripts still run in document order, so Swiper,
           Leaflet and Luminous are all defined before site.js uses them. #}}
       <script defer src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
-      <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-            crossorigin=""></script>
       <script defer src="https://cdnjs.cloudflare.com/ajax/libs/luminous-lightbox/2.3.5/luminous.min.js"
             integrity="sha512-s3wYrA7o3u4lb8d0Qq9+bHSDjL5Uihr6W492rgIuRjtl0D793x/wEWWhO1uqF2JfZfY23aaWER4YcFuZpcMs7g=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>

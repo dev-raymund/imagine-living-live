@@ -1,6 +1,6 @@
 <div class="featured-grid">
     {{ entries }}
-        <div class="featured-grid-item {{ if entries | count %2 !== 0 }}grid-item-odd{{ /if }}" style="background-image: url( '{{ assets:images limit="1"}}{{ url }}{{ /assets:images }}' );
+        <div class="featured-grid-item {{ if entries | count %2 !== 0 }}grid-item-odd{{ /if }}" style="background-image: url( '{{ assets:images limit="1"}}{{ glide:id width="1000" fit="max" format="webp" quality="75" }}{{ /assets:images }}' );
     background-size: cover;
     background-position: center;">
             <a href="/developments/#{{ title | camelize | lower }}">

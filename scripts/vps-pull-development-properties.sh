@@ -48,7 +48,11 @@ DETAIL_OK=(
     f8d383e937d4f8b7cde474169761f92d458ade3fa3462d82fa29448a91d4ebb7 # 18 Aug + brochure row
     88e13d2c923157ba85922c6c687008554c7937475b43509dda0bd284139f78b7 # 28 Aug + brochure row
     7c0579da39ad30f2b0dadc88d026fb4b3b745a54cfb31e85bf61b4d033ff3514 # 31 Aug + brochure row
-    8b46d4ffb5354d049cbdde86852657e42a451caaa146e6e51b0e564f2afb7265 # this update
+    b6a248e733bdd73b38013f437b8389a063f638162d2a8e6e93948635b2aac8bb # 18 Aug + brochure + speed
+    926571a923bf66a33b1dbc740bc5579370c99b7778b21401a908bf0cde238dbd # 28 Aug + brochure + speed
+    50c001a4fd5676539d1dbf2392811634b84a92561374c9470af1f00b8e9ab159 # 31 Aug + brochure + speed
+    8b46d4ffb5354d049cbdde86852657e42a451caaa146e6e51b0e564f2afb7265 # this update, before speed
+    1006b339d463674c7b61a9d30ac34ca509e52011a9519da063ade04ed2ca37ba # this update
 )
 CARD_OK=(
     ef0527e4182af087c053a2c5236db5a165c56cca76af5863f94adf8d242cef98 # June
