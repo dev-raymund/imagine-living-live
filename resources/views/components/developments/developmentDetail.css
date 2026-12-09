@@ -82,6 +82,38 @@
   color: rgba(0, 0, 0, 0.45);
 }
 
+/* Floor plan / brochure rows: a clear "Download" button on the right instead
+   of the faint icon. Done in CSS so it applies to every template version. */
+.development-detail__info-row--download {
+  gap: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.development-detail__info-row--download svg {
+  display: none;
+}
+
+.development-detail__info-row--download::after {
+  @apply bg-brand-secondary text-brand-white;
+  content: "Download";
+  flex-shrink: 0;
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 1rem 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.development-detail__info-row--download:hover::after,
+.development-detail__info-row--download:focus-visible::after {
+  @apply bg-brand-primary;
+}
+
 .development-detail__list {
   list-style: none;
   padding: 0;
