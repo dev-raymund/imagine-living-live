@@ -5,7 +5,8 @@
     border: none;
     text-align: center;
     overflow: hidden;
-    min-width: 23rem;
+    /* Never wider than a small phone's screen minus the page gutters. */
+    min-width: min(23rem, calc(100vw - 4rem));
 }
 
 .btn span {

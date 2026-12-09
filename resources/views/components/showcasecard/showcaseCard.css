@@ -3,7 +3,7 @@
 
   background: #e6e6e6;
   padding: 1rem;
-  min-width: 24rem;
+  min-width: min(24rem, 100%);
   max-width: 55rem;
   width: 100%;
 
@@ -126,5 +126,24 @@
 
   .showcase-card:nth-child(even) {
     margin-left: 3.5%;
+  }
+}
+
+/* Phones: keep the property type / beds / baths / size icons on one row,
+   sharing the card width, instead of wrapping one item onto a second line. */
+@media (max-width: 767px) {
+  .showcase-card__specs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1rem 0.5rem;
+  }
+
+  .showcase-card__spec {
+    min-width: 0;
+  }
+
+  .showcase-card__spec-label {
+    font-size: 0.8125rem;
   }
 }

@@ -13,8 +13,18 @@
 
 .development-detail__layout {
   display: grid;
+  /* One column on phones. It must be minmax(0, 1fr), not the implicit auto
+     track: an auto track grows to its content, and the Swiper gallery sizes its
+     slides from that width, so the two feed each other until the page is
+     millions of pixels wide. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
+}
+
+.development-detail__main,
+.development-detail__sidebar {
+  min-width: 0;
 }
 
 .development-detail__header {

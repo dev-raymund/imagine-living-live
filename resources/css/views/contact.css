@@ -131,3 +131,23 @@
         @apply w-40;
     }
 }
+
+/* Phones: "Find us" and "Contact us" stack instead of sharing a cramped row
+   (the email address was running off the screen), and the "Follow us" /
+   "Application form" pair shares the width without overflowing. */
+@media (max-width: 639px) {
+    .contact-right {
+        & .contact-right-one,
+        & .contact-right-two {
+            @apply w-full mb-8;
+        }
+        & .contact-right-three {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        & li,
+        & h3 {
+            overflow-wrap: anywhere;
+        }
+    }
+}
