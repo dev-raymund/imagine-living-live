@@ -60,7 +60,8 @@ CARD_OK=(
     628b40c880952f56a1decbfb0602fa30bc9c9944a245152a0cfed7e8ba36f631 # this update
 )
 ROUTES_OK=(
-    f08c6c46e1efb8b38762a46fdba264d50f5e7b10d2cba2a7a5e0e1809104ccba # before the bedroom pages
+    fff0f3da036a70282e32d4e7db1b70122d48e5a7fa941f63e7ed79e1e2c63f19 # original (2 Jun)
+    f08c6c46e1efb8b38762a46fdba264d50f5e7b10d2cba2a7a5e0e1809104ccba # 3 Jun, before the bedroom pages
     278d61ec4e96b93285b46ab4d8e45bc590309d6e0f110e5f90dcc6feefd564bf # this update
 )
 
