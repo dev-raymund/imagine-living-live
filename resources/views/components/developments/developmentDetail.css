@@ -232,6 +232,12 @@
   @apply bg-brand-white text-brand-black;
 }
 
+/* WhatsApp's own green, so it reads as WhatsApp at a glance. */
+.development-detail__cta-btn--whatsapp {
+  background-color: #25d366;
+  color: #fff;
+}
+
 .development-detail__cta-btn--enquire {
   @apply bg-brand-secondary text-brand-white;
 }

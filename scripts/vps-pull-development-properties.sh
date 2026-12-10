@@ -68,7 +68,9 @@ ROUTES_OK=(
 check() {
     local f="$1"; shift
     local current
-    current="$(sha256sum "$f" | cut -d' ' -f1)"
+    # Include lines added by vps-pull-development-extras.sh are ignored, so the
+    # check works whether or not that script has been run.
+    current="$(grep -v 'development-extra-' "$f" | sha256sum | cut -d' ' -f1)"
     for ok in "$@"; do
         [ "$current" = "$ok" ] && return 0
     done
@@ -87,7 +89,11 @@ check "$CARD" "${CARD_OK[@]}"
 check "$ROUTES" "${ROUTES_OK[@]}"
 echo "   ok"
 
-CODE_FILES=("$DETAIL" "$CARD" "$ROUTES" "$CONTROLLER" "$TAG" "$VARIANT")
+# The extras partials are included by the new template, so ship them too
+# (identical to what vps-pull-development-extras.sh installs).
+EXTRA_INFO=resources/views/components/developments/_development-extra-info-rows.antlers.html
+EXTRA_DOWNLOADS=resources/views/components/developments/_development-extra-downloads.antlers.html
+CODE_FILES=("$DETAIL" "$CARD" "$ROUTES" "$CONTROLLER" "$TAG" "$VARIANT" "$EXTRA_INFO" "$EXTRA_DOWNLOADS")
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT

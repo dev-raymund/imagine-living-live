@@ -1,0 +1,15 @@
+{{# Extra rows under "Property information & downloads", before the floor
+    plan. Included from development-detail.antlers.html. #}}
+{{ if utilities_rights_restrictions }}
+<button
+    type="button"
+    class="development-detail__info-row"
+    data-development-panel="utilities"
+    aria-controls="development-panel"
+>
+    <span>Utilities, rights &amp; restrictions</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</button>
+{{ /if }}

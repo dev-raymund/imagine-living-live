@@ -37,8 +37,9 @@ CSS_OK=(
     822ea83fe7763ce6581bbaf2399e98241e7c5b4da7f48ca3be060c0e4b63eb8f # CTA update
     e6cf5a7c3e093a1959b484856845f68e1b85f7b3fae94a97993205bb3ceb48ca # + Download button
     cf1a05ebae7a3de21de633e1280454e28d1dd2c90989c00595e86dc2e188f591 # + mobile fixes
+    c7305f30b936b753f7580a8af2f0f35b385655f97d4c2e878e8ee0ffce7a3f09 # + hidden filter labels
 )
-CSS_AFTER=c7305f30b936b753f7580a8af2f0f35b385655f97d4c2e878e8ee0ffce7a3f09
+CSS_AFTER=e8fbe02c55133463a31e883d0f96c88d00e5a46c4515ab09502d20431541fdcf
 VERSION="${CSS_AFTER:0:8}"
 
 echo "→ Checking the live files"

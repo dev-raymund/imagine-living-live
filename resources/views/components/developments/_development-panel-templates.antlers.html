@@ -85,3 +85,16 @@
     </dl>
     {{ /if }}
 </template>
+
+<template id="development-panel-utilities">
+    {{ if utilities_rights_restrictions }}
+    <dl class="development-detail__material-grid">
+        {{ utilities_rights_restrictions }}
+        <div class="development-detail__material-row">
+            <dt class="p font-bold">{{ label }}</dt>
+            <dd class="p">{{ value }}</dd>
+        </div>
+        {{ /utilities_rights_restrictions }}
+    </dl>
+    {{ /if }}
+</template>

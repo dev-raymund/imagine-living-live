@@ -165,3 +165,65 @@ fields:
       instructions: 'Downloadable brochure (PDF). Shown under "Property information & downloads".'
       max_files: 1
       mode: list
+  -
+    handle: utilities_rights_restrictions
+    field:
+      type: replicator
+      display: 'Utilities, rights & restrictions'
+      instructions: 'Shown as its own row under "Property information & downloads", like Material information.'
+      sets:
+        row:
+          display: Row
+          fields:
+            -
+              handle: label
+              field:
+                type: text
+                display: Label
+                width: 50
+            -
+              handle: value
+              field:
+                type: text
+                display: Value
+                width: 50
+  -
+    handle: epc_document
+    field:
+      type: assets
+      display: 'EPC document'
+      instructions: 'Downloadable EPC (PDF or image).'
+      max_files: 1
+      mode: list
+  -
+    handle: kid_document
+    field:
+      type: assets
+      display: 'KID document'
+      instructions: 'Downloadable Key Information Document (PDF).'
+      max_files: 1
+      mode: list
+  -
+    handle: other_downloads
+    field:
+      type: replicator
+      display: 'Other downloads'
+      instructions: 'Anything else to offer as a download. Each one gets its own row, named by its label.'
+      sets:
+        download:
+          display: Download
+          fields:
+            -
+              handle: label
+              field:
+                type: text
+                display: Label
+                width: 50
+            -
+              handle: file
+              field:
+                type: assets
+                display: File
+                max_files: 1
+                mode: list
+                width: 50

@@ -51,6 +51,7 @@ const panelTitles = {
     description: "Description",
     "key-features": "Key features",
     "material-information": "Material information",
+    utilities: "Utilities, rights & restrictions",
     enquiry: "Request more details",
 };
 
