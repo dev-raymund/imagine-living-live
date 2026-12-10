@@ -524,12 +524,11 @@
 }
 
 
+/* The old properties section's Home / For Sale / To Rent / Bedrooms /
+   Property Type labels were plain text that did nothing; hidden at the
+   client's request. The rebuilt section uses .development-properties__filters. */
 .development-detail__filters {
-  @apply flex flex-wrap gap-3 mb-6;
-}
-
-.development-detail__filter-label {
-  @apply uppercase text-sm font-bold text-brand-primary px-4 py-2 border border-brand-black/20 bg-brand-white;
+  display: none;
 }
 
 .development-detail__property-list {
