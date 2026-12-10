@@ -74,7 +74,7 @@
             <span>{{ bathrooms }}</span>
         </div>
         {{ /if }}
-        {{ if size_sq_ft }}
+        {{ if size_sq_ft or size_sq_m }}
         <div class="development-property-card__spec">
             <span class="development-property-card__spec-icon" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -85,7 +85,7 @@
                     <path d="M6 18H4M6 14v2" />
                 </svg>
             </span>
-            <span>{{ size_sq_ft }} sq ft</span>
+            <span>{{ partial:components/developments/development-extra-size }}</span>
         </div>
         {{ /if }}
     </div>

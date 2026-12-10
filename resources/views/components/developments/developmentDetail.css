@@ -835,3 +835,57 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Listing status badge (Available / Sold / New / Coming soon).
+   Shown above the development title and on the corner of the main photo
+   (development page and the cards on /developments). */
+.development-detail__quick-specs-status {
+  display: none;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  border-radius: 999px;
+  color: #fff;
+  background-color: #1f7a3d;
+  white-space: nowrap;
+}
+
+.status-badge--sold {
+  background-color: #c62828;
+}
+
+.status-badge--new {
+  @apply bg-brand-secondary;
+}
+
+.status-badge--coming-soon {
+  @apply bg-brand-primary;
+}
+
+.status-badge--header {
+  font-size: 0.9375rem;
+  padding: 0.5rem 1rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.development-detail__gallery-slider,
+.showcase-card-slider {
+  position: relative;
+}
+
+.status-badge--overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}

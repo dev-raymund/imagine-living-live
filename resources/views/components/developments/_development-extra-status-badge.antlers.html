@@ -1,0 +1,2 @@
+{{# Listing status badge. Pass class="status-badge--header" or "status-badge--overlay". #}}
+{{ if listing_status }}<span class="status-badge status-badge--{{ listing_status }} {{ class }}">{{ if listing_status == "live" }}Available{{ elseif listing_status == "sold" }}Sold{{ elseif listing_status == "coming-soon" }}Coming soon{{ elseif listing_status == "new" }}New{{ /if }}</span>{{ /if }}

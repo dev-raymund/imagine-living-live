@@ -42,8 +42,8 @@
                     {{ if bathrooms }}
                     <li class="p">{{ bathrooms }} bathroom{{ unless bathrooms == 1 }}s{{ /unless }}</li>
                     {{ /if }}
-                    {{ if size_sq_ft }}
-                    <li class="p">{{ size_sq_ft }} sq ft</li>
+                    {{ if size_sq_ft or size_sq_m }}
+                    <li class="p">{{ partial:components/developments/development-extra-size }}</li>
                     {{ /if }}
                     {{ if floor }}
                     <li class="p">{{ floor }}</li>

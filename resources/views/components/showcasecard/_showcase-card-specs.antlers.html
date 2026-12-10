@@ -1,4 +1,4 @@
-{{ if property_type or bedrooms or bathrooms or size_sq_ft }}
+{{ if property_type or bedrooms or bathrooms or size_sq_ft or size_sq_m }}
 <ul class="showcase-card__specs" aria-label="Property details">
     {{ if property_type }}
     <li class="showcase-card__spec">
@@ -40,7 +40,7 @@
         <span class="showcase-card__spec-label">{{ if bathrooms_max and bathrooms_max > bathrooms }}{{ bathrooms }}-{{ bathrooms_max }} bathrooms{{ else }}{{ bathrooms }} bathroom{{ unless bathrooms == 1 }}s{{ /unless }}{{ /if }}</span>
     </li>
     {{ /if }}
-    {{ if size_sq_ft }}
+    {{ if size_sq_ft or size_sq_m }}
     <li class="showcase-card__spec">
         <span class="showcase-card__spec-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -51,7 +51,7 @@
                 <path d="M6 18H4M6 14v2" />
             </svg>
         </span>
-        <span class="showcase-card__spec-label">{{ size_sq_ft }} sq ft</span>
+        <span class="showcase-card__spec-label">{{ partial:components/developments/development-extra-size }}</span>
     </li>
     {{ /if }}
 </ul>

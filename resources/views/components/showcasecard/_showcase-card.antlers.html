@@ -1,5 +1,6 @@
 <div class="showcase-card flex flex-col" data-id="{{ id }}">
     <div class="swiper-container showcase-card-slider mb-3" data-id="{{ id }}">
+        {{ partial:components/developments/development-extra-status-badge class="status-badge--overlay" }}
         <div class="swiper-wrapper">
             {{# Slides are capped at 30rem tall and cropped with object-fit, so 900px
                 wide is plenty. The lightbox href gets a larger derivative rather

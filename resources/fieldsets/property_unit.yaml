@@ -89,6 +89,12 @@ fields:
       display: 'Size (sq ft)'
       width: 25
   -
+    handle: size_sq_m
+    field:
+      type: float
+      display: 'Size (sq m)'
+      width: 25
+  -
     handle: unit_image
     field:
       type: assets

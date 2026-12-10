@@ -101,6 +101,14 @@ sections:
           listable: false
           instructions_position: above
       -
+        handle: size_sq_m
+        field:
+          type: float
+          display: 'Size (sq m)'
+          icon: float
+          width: 50
+          instructions_position: above
+      -
         handle: bedrooms
         field:
           type: integer

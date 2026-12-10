@@ -19,6 +19,7 @@
         {{ if scheme_type }}
         <p class="development-detail__scheme p-small font-bold uppercase text-brand-secondary">{{ scheme_type }}</p>
         {{ /if }}
+        {{ partial:components/developments/development-extra-status-badge class="status-badge--header" }}
         <h1 class="heading-2 uppercase text-brand-primary font-bold">{{ title }}</h1>
         {{ if address }}
         <p class="development-detail__address p">{{ address }}</p>
@@ -52,6 +53,7 @@
     {{ if images }}
     <div class="development-detail__gallery" data-id="{{ id }}">
         <div class="swiper-container development-detail__gallery-slider mb-3" data-id="{{ id }}">
+            {{ partial:components/developments/development-extra-status-badge class="status-badge--overlay" }}
             <div class="swiper-wrapper">
                 {{ images }}
                 <div class="swiper-slide">

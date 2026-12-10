@@ -93,7 +93,9 @@ echo "   ok"
 # (identical to what vps-pull-development-extras.sh installs).
 EXTRA_INFO=resources/views/components/developments/_development-extra-info-rows.antlers.html
 EXTRA_DOWNLOADS=resources/views/components/developments/_development-extra-downloads.antlers.html
-CODE_FILES=("$DETAIL" "$CARD" "$ROUTES" "$CONTROLLER" "$TAG" "$VARIANT" "$EXTRA_INFO" "$EXTRA_DOWNLOADS")
+EXTRA_BADGE=resources/views/components/developments/_development-extra-status-badge.antlers.html
+EXTRA_SIZE=resources/views/components/developments/_development-extra-size.antlers.html
+CODE_FILES=("$DETAIL" "$CARD" "$ROUTES" "$CONTROLLER" "$TAG" "$VARIANT" "$EXTRA_INFO" "$EXTRA_DOWNLOADS" "$EXTRA_BADGE" "$EXTRA_SIZE")
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
