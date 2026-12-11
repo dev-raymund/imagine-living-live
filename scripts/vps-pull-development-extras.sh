@@ -30,6 +30,7 @@
 # fails afterwards it prints the error and runs restore.sh itself.
 
 set -euo pipefail
+php() { command php -d error_reporting=24575 "$@"; }
 
 GITHUB_USER="${1:-dev-raymund}"
 GITHUB_REPO="${2:-imagine-living-live}"
@@ -169,6 +170,7 @@ done
     echo "#!/usr/bin/env bash"
     echo "# Puts back everything vps-pull-development-extras.sh changed on $(date '+%Y-%m-%d %H:%M')."
     echo "set -euo pipefail"
+    echo 'php() { command php -d error_reporting=24575 "$@"; }'
     echo "cd \"$APP_DIR\""
     echo "cp -a \"$BACKUP/files/.\" ."
     for f in "${NEW_FILES[@]}"; do echo "rm -f \"$f\""; done
@@ -183,18 +185,20 @@ status() {
     curl -s -o /dev/null -w '%{http_code}' --max-time 120 "${SITE_URL}$1" || true
 }
 roll_back() {
-    echo "   ✗ $1"
-    local log
+    local reason="$1" log err=""
+    echo "   ✗ $reason"
     log="$(ls -t storage/logs/laravel*.log 2>/dev/null | head -n 1 || true)"
     if [ -n "$log" ]; then
-        echo "   Last error logged:"
-        grep -h -E '^\[[^]]+\] [a-z]+\.ERROR' "$log" | tail -n 1 | cut -c1-900 || true
+        err="$(grep -h -E '^\[[^]]+\] [a-z]+\.ERROR' "$log" | tail -n 1 | cut -c1-900 || true)"
     fi
     echo "→ Putting the previous version back"
-    bash "$BACKUP/restore.sh"
+    bash "$BACKUP/restore.sh" >/dev/null 2>&1 || bash "$BACKUP/restore.sh"
     echo "   / now returns $(status /)"
     echo
-    echo "✗ Deploy rolled back. Nothing from this update is live. Send the error line above."
+    echo "✗ Deploy rolled back. Nothing from this update is live."
+    echo "  Reason: $reason"
+    if [ -n "$err" ]; then echo "  Last error logged: $err"; fi
+    echo "  Send these lines."
     exit 1
 }
 
