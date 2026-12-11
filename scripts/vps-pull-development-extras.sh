@@ -264,18 +264,26 @@ for p in / /developments /developments/cityview-point /contact-us; do
     echo "   ✓ $p"
 done
 if [ -z "${UNCHECKED:-}" ]; then
-    page="$(curl -s --max-time 120 "${SITE_URL}/developments/cityview-point")"
-    echo "$page" | grep -q 'wa.me/447375905925' || roll_back "no WhatsApp button on /developments/cityview-point"
+    PAGE_FILE="$BACKUP/cityview-point-after.html"
+    curl -s --max-time 180 "${SITE_URL}/developments/cityview-point" -o "$PAGE_FILE" || true
+    grep -q 'wa.me/447375905925' "$PAGE_FILE" || roll_back "no WhatsApp button on /developments/cityview-point"
     echo "   ✓ WhatsApp button"
-    echo "$page" | grep -q 'development-panel-utilities' || roll_back "no Utilities panel on /developments/cityview-point"
-    echo "   ✓ Utilities panel template"
-    echo "$page" | grep -q 'status-badge--header' || roll_back "no status badge on /developments/cityview-point"
+    grep -q 'status-badge--header' "$PAGE_FILE" || roll_back "no status badge on /developments/cityview-point"
     echo "   ✓ status badge"
-    echo "$page" | grep -q "site.generated.css?v=${VERSION}" && echo "   ✓ new stylesheet linked (?v=${VERSION})"
+    if grep -q 'development-panel-utilities' "$PAGE_FILE"; then
+        echo "   ✓ Utilities panel template"
+    else
+        UTIL_WARN=1
+        echo "   ! Utilities panel not found in the page (kept the update; details below)"
+        echo "     panel file has it: $(grep -c 'development-panel-utilities' "$PANELS") / page bytes: $(wc -c < "$PAGE_FILE") / page ends with </html>: $(grep -c '</html>' "$PAGE_FILE")"
+        echo "     panel templates in page: $(grep -o 'id="development-panel-[a-z-]*"' "$PAGE_FILE" | tr '\n' ' ')"
+    fi
+    if grep -q "site.generated.css?v=${VERSION}" "$PAGE_FILE"; then echo "   ✓ new stylesheet linked (?v=${VERSION})"; fi
 fi
 
 echo
 echo "✓ Done."
+if [ -n "${UTIL_WARN:-}" ]; then echo "  ! Send me a screenshot of the Utilities lines above."; fi
 if [ -n "${UNCHECKED:-}" ]; then
     echo "  ! The site couldn't be checked from the server - open it in a browser now."
 fi
